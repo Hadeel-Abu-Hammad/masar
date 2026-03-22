@@ -1,10 +1,15 @@
+import 'package:masar/core/localization/change_localization.dart';
+import 'package:masar/core/localization/translation.dart';
+import 'package:masar/core/services/services.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:masar/pages/splash_screen_page/splash_screen_page.dart';
+import 'package:masar/routes.dart';
 import 'firebase_options.dart';
+import 'package:get/get.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initialServices();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(MASAR());
 }
@@ -19,9 +24,13 @@ class MASAR extends StatefulWidget {
 class _MASARState extends State<MASAR> {
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    ChangeLocalController langController = Get.put(ChangeLocalController());
+    return GetMaterialApp(
       debugShowCheckedModeBanner: false,
-        home: SplashScreenPage(),
+      getPages: routes,
+      theme: langController.appTheme,
+      translations: MyTranslations(),
+      locale: langController.language,
     );
   }
 }
