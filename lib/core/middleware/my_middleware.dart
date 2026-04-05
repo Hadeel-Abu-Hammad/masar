@@ -12,8 +12,11 @@ class MyMiddleware extends GetMiddleware {
 
   @override
   RouteSettings? redirect(String? route) {
-    if (myServices.sharPref.getString("seeOnBoarding") == "1") {
-      return RouteSettings (name: AppRoutes.login);
+    if (myServices.sharPref.getString("user_step") == "2") { // ال user عمل login
+      return RouteSettings (name: AppRoutes.Home);
+    }
+    if (myServices.sharPref.getString("user_step") == "1") { // ال user شاف on-boarding كلها
+      return RouteSettings (name: AppRoutes.Home);
     }
     return null;
   }

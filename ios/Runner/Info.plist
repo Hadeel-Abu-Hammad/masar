@@ -8,6 +8,8 @@
 	<string>Masar</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
+	<key>StripePublishableKey</key>
+    <string>pk_test_51THxRzBh9NLkJnrTswsRsFmPKx3tZlLT2dHc4UgNPbAKL7e1ltkQSdVWNx76IlwK7KC7NZifaN7q94pT3VCd9Yol00q9IduNHs</string>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>

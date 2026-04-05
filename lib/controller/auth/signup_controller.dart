@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:masar/core/class/status_request.dart';
 import 'package:masar/core/constants/app_routes.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 
@@ -22,7 +23,6 @@ class SignupControllerImp extends SignupController {
   late String password;
   late int? myResendToken;
   String fullPhoneNumber = "";
-  late bool isLoading = false;
   late String phoneNumber = "";
   late PhoneNumber initCountry;
   late String myVerificationId;
@@ -30,6 +30,7 @@ class SignupControllerImp extends SignupController {
   late TextEditingController phoneController;
   late TextEditingController passwordController;
   late TextEditingController fullNameController;
+  StatusRequest statusRequest = StatusRequest.none;
   GlobalKey<FormState> formstate = GlobalKey<FormState>();
 
 
@@ -37,7 +38,7 @@ class SignupControllerImp extends SignupController {
   sendVerificationCode()async {
 
     if (formstate.currentState!.validate()) {
-      isLoading = true;
+      statusRequest = StatusRequest.loading;
       update();
       // print("بسم الله نبدا");
       fullPhoneNumber = normalizePhoneNumber(fullPhoneNumber, initCountry.dialCode!);
@@ -45,14 +46,14 @@ class SignupControllerImp extends SignupController {
       await FirebaseAuth.instance.verifyPhoneNumber(
         phoneNumber: fullPhoneNumber,
         verificationCompleted: (PhoneAuthCredential credential) async {
-          isLoading = false;
+          statusRequest = StatusRequest.none;
           update();
           // print("تحقق تلقائيا من الرقم");
           Get.offAllNamed(AppRoutes.successSignup);
           // await FirebaseAuth.instance.signInWithCredential(credential);
         },
         verificationFailed: (FirebaseAuthException e) {
-          isLoading = false;
+          statusRequest = StatusRequest.none;
           update();
           if (e.code == 'invalid-phone-number') {
             // isLoading = false;
@@ -67,7 +68,7 @@ class SignupControllerImp extends SignupController {
         codeSent: (String verificationId, int? resendToken) {
           myVerificationId = verificationId;
           myResendToken = resendToken;
-          isLoading = false;
+          statusRequest = StatusRequest.none;
           update();
           // saveUserData();
           // print(" لووووووولييييششش $fullPhoneNumber");

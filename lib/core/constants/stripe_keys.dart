@@ -1,0 +1,4 @@
+class StripeKeys {
+  static const String publishableKey = 'pk_test_51THxRzBh9NLkJnrTswsRsFmPKx3tZlLT2dHc4UgNPbAKL7e1ltkQSdVWNx76IlwK7KC7NZifaN7q94pT3VCd9Yol00q9IduNHs';
+  static const String secretKey = 'sk_test_51THxRzBh9NLkJnrTF5Nw2I3vHInlf6L2gScZAsxRwy877H4KJDfmFxjNw84axqEktJ5FrWXZbdGJw2vhgisveEYT00iSMHt6A5';
+}

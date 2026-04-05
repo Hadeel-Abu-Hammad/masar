@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
+import 'package:masar/core/class/handling_data.dart';
 import 'package:masar/core/constants/app_colors.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:masar/controller/auth/signup_controller.dart';
@@ -42,7 +43,7 @@ class VerifyCodeSignup extends StatelessWidget {
           ),
         ),
       ),
-      body: Padding(
+      body: HandlingRequest(statusRequest: controller.statusRequest, widget: Padding(
         padding: const EdgeInsets.all(20),
         child: Form(
           key: formstate,
@@ -70,7 +71,7 @@ class VerifyCodeSignup extends StatelessWidget {
             ],
           ),
         ),
-      ),
+      ),)
     );
   }
 }

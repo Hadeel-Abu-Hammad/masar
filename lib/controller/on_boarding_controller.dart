@@ -5,8 +5,11 @@ import 'package:masar/core/services/services.dart';
 import 'package:masar/data/data_sourse/static/on_boarding_static.dart';
 
 abstract class OnBoardingController extends GetxController {
+
   next();
+
   onPageChanged(int index);
+
 }
 
 class OnBoardingControllerImp extends OnBoardingController {
@@ -20,8 +23,8 @@ class OnBoardingControllerImp extends OnBoardingController {
     currentPage++;
 
     if (currentPage > onBoardingList.length - 1) {
-      myServices.sharPref.setString("seeOnBoarding", "1");
-      Get.offAllNamed(AppRoutes.login);
+      myServices.sharPref.setString("user_step", "1");
+      Get.offAllNamed(AppRoutes.Home);
     }else {
       pageController.animateToPage(currentPage, duration: Duration(milliseconds: 600), curve: Curves.easeInOut);
     }

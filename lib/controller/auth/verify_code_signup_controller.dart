@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:masar/core/class/status_request.dart';
 import 'package:masar/core/constants/app_routes.dart';
 import 'package:masar/controller/auth/signup_controller.dart';
 
@@ -18,6 +19,8 @@ class VerifyCodeSignupControllerImp extends VerifyCodeSignupController {
 
 
   late String smsUserCode;
+  StatusRequest statusRequest = StatusRequest.none;
+
 
 
   @override

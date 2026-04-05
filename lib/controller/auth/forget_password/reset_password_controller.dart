@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:masar/core/class/status_request.dart';
 import 'package:masar/core/constants/app_routes.dart';
 
 abstract class ResetPasswordController extends GetxController {
@@ -14,11 +15,11 @@ class ResetPasswordControllerImp extends ResetPasswordController {
 
 
 
-  bool isLoading = false;
   late String phoneNumber;
   bool isShowPassword = true;
   bool isShowConfirmPassword = true;
   late TextEditingController passwordController;
+  StatusRequest statusRequest = StatusRequest.none;
   late TextEditingController resetPasswordController;
 
 
@@ -36,10 +37,10 @@ class ResetPasswordControllerImp extends ResetPasswordController {
 
   @override
   resetPassword()async {
-    isLoading = true;
+    statusRequest = StatusRequest.loading;
     update();
     if (passwordController.text.trim() != resetPasswordController.text.trim()) {
-      isLoading = false;
+      statusRequest = StatusRequest.none;
       update();
       Get.snackbar("Error", "Passwords do not match");
       return;
@@ -57,16 +58,16 @@ class ResetPasswordControllerImp extends ResetPasswordController {
             .collection("users")
             .doc(snapshot.docs.first.id)
             .update({"user_password": newPassword});
-        isLoading = false;
+        statusRequest = StatusRequest.none;
         update();
         Get.offAllNamed(AppRoutes.successResetPass);
       } else {
-        isLoading = false;
+        statusRequest = StatusRequest.none;
         update();
         Get.snackbar("Error", "User not found");
       }
     } catch (e) {
-      isLoading = false;
+      statusRequest = StatusRequest.none;
       update();
       print(e);
       Get.snackbar("Error", "Something went wrong: $e");

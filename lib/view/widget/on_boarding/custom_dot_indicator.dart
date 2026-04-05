@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:masar/core/constants/app_colors.dart';
 import 'package:masar/controller/on_boarding_controller.dart';
+import 'package:masar/core/constants/app_size.dart';
 import 'package:masar/data/data_sourse/static/on_boarding_static.dart';
 
 class CustomDotIndicator extends StatelessWidget {
@@ -16,8 +17,8 @@ class CustomDotIndicator extends StatelessWidget {
           onBoardingList.length,
               (index) => AnimatedContainer(
             duration: Duration(milliseconds: 200),
-            height: 10 ,
-            width: controller.currentPage == index ? 20 : 10,
+            height: 10.hp ,
+            width: controller.currentPage == index ? 20.wp : 10.wp,
             margin: EdgeInsets.all(5),
             decoration: BoxDecoration(
               color: controller.currentPage == index ? AppColors.orange : AppColors.gray,

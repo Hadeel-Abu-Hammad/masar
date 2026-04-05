@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:masar/core/constants/app_colors.dart';
 
 class CustomTextButton extends StatelessWidget {
   final void Function()? onpressed;
@@ -21,7 +22,7 @@ class CustomTextButton extends StatelessWidget {
           textLabel,
           style: Theme.of(
             context,
-          ).textTheme.bodySmall!.copyWith(decoration: TextDecoration.underline),
+          ).textTheme.bodySmall!.copyWith(decoration: TextDecoration.underline, color: AppColors.orange, decorationColor: AppColors.orange),
         ),
       ),
     );

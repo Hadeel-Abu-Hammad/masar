@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl_phone_number_input/intl_phone_number_input.dart';
+import 'package:masar/core/class/status_request.dart';
 import 'package:masar/core/constants/app_routes.dart';
 
 abstract class ForgetPasswordController extends GetxController {
@@ -16,18 +17,18 @@ class ForgetPasswordControllerImp extends ForgetPasswordController {
 
 
   late int? myResendToken;
-  late bool isLoading = false;
   late String myVerificationId;
   String numberForgetPass = "";
   late PhoneNumber initCountryForgetPass;
   late TextEditingController phoneController;
+  StatusRequest statusRequest = StatusRequest.none;
   GlobalKey<FormState> formstate = GlobalKey<FormState>();
 
 
   @override
   checkPhone()async {
     if (formstate.currentState!.validate()) {
-      isLoading = true;
+      statusRequest = StatusRequest.loading;
       update();
       numberForgetPass = normalizePhoneNumber(numberForgetPass, initCountryForgetPass.dialCode!);
       QuerySnapshot snapshot = await FirebaseFirestore.instance
@@ -38,7 +39,7 @@ class ForgetPasswordControllerImp extends ForgetPasswordController {
         await FirebaseAuth.instance.verifyPhoneNumber(
           phoneNumber: numberForgetPass,
           verificationCompleted: (PhoneAuthCredential credential) async {
-            isLoading = false;
+            statusRequest = StatusRequest.none;
             update();
             // print("تحقق تلقائيا من الرقم");
             // Get.toNamed(AppRoutes.resetPassword, arguments: {
@@ -47,7 +48,7 @@ class ForgetPasswordControllerImp extends ForgetPasswordController {
             // await FirebaseAuth.instance.signInWithCredential(credential);
           },
           verificationFailed: (FirebaseAuthException e) {
-            isLoading = false;
+            statusRequest = StatusRequest.none;
             update();
             if (e.code == 'invalid-phone-number') {
               // isLoading = false;
@@ -62,7 +63,7 @@ class ForgetPasswordControllerImp extends ForgetPasswordController {
           codeSent: (String verificationId, int? resendToken) {
             myVerificationId = verificationId;
             myResendToken = resendToken;
-            isLoading = false;
+            statusRequest = StatusRequest.none;
             update();
             Get.toNamed(AppRoutes.VerfiyCode, arguments: {
               "myVerificationId" : verificationId,

@@ -32,6 +32,5 @@ class MyTranslations extends Translations {
       "onBoardingSubtitle3": "سيارتك بين يديك... أينما تكن",
       "Button_Continue" : "التالي",
     },
-
   };
 }

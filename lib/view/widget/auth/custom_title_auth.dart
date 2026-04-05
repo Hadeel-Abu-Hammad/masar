@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:masar/core/constants/app_colors.dart';
 
 class CustomTitleAuth extends StatelessWidget {
   final String title;
@@ -23,12 +24,12 @@ class CustomTitleAuth extends StatelessWidget {
         SizedBox(height: 15),
         Text(
           subtitle1,
-          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontFamily: GoogleFonts.inter().fontFamily),
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontFamily: GoogleFonts.inter().fontFamily, color: AppColors.BGBlack.withOpacity(0.4)),
         ),
         SizedBox(height: 8),
         Text(
           subtitle2,
-          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontFamily: GoogleFonts.inter().fontFamily),
+          style: Theme.of(context).textTheme.bodyLarge!.copyWith(fontFamily: GoogleFonts.inter().fontFamily, color: AppColors.BGBlack.withOpacity(0.4)),
         ),
       ],
     );

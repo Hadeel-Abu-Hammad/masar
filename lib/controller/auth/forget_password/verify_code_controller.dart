@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get/get.dart';
+import 'package:masar/core/class/status_request.dart';
 import 'package:masar/core/constants/app_routes.dart';
 
 abstract class VerifyCodeController extends GetxController {
@@ -11,10 +12,11 @@ abstract class VerifyCodeController extends GetxController {
 
 class VerifyCodeControllerImp extends VerifyCodeController {
 
-  bool isLoading = false;
   late String smsUserCode;
   late String phoneNumber;
   late String myVerificationId;
+  StatusRequest statusRequest = StatusRequest.none;
+
 
 
   @override
@@ -27,7 +29,7 @@ class VerifyCodeControllerImp extends VerifyCodeController {
 
   @override
   checkCode()async {
-    isLoading = true;
+    statusRequest = StatusRequest.loading;
     update();
     try {
       PhoneAuthCredential credential = PhoneAuthProvider.credential(
@@ -37,18 +39,18 @@ class VerifyCodeControllerImp extends VerifyCodeController {
       UserCredential userCredential =
       await FirebaseAuth.instance.signInWithCredential(credential);
       if (userCredential.user != null) {
-        isLoading = false;
+        statusRequest = StatusRequest.none;
         update();
         Get.toNamed(AppRoutes.resetPassword, arguments: {
           "phoneNumber": phoneNumber,
         });
       } else {
-        isLoading = false;
+        statusRequest = StatusRequest.none;
         update();
         Get.snackbar("Error", "Verification failed");
       }
     } catch (e) {
-      isLoading = false;
+      statusRequest = StatusRequest.none;
       update();
       Get.snackbar("Error", "Invalid verification code");
     }

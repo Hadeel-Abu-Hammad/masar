@@ -2,7 +2,7 @@
 String? validInput(String val, String type , [ int? min, int? max]) {
 
   if (val.isEmpty) {
-    return "$type can't be empty";
+    return "Required field";
   }
 
   if (type == "Full name") {
@@ -13,12 +13,12 @@ String? validInput(String val, String type , [ int? min, int? max]) {
     }
   }
 
-  // if (type == "Phone number") {
-  //   String cleaned = val.replaceAll(RegExp(r'[^\d+]'), '');
-  //   if (!RegExp(r'^\+\d{7,15}$').hasMatch(cleaned)) {
-  //     return "Phone number must be in international format (+962...)";
-  //   }
-  // }
+  if (type == "PPhone number") {
+    String cleaned = val.replaceAll(RegExp(r'[^\d+]'), '');
+    if (!RegExp(r'^\+\d{7,15}$').hasMatch(cleaned)) {
+      return "Invalid phone number";
+    }
+  }
 
   if (type == "Address") {
     if (min != null && val.length < min) return "Address can't be less than $min characters";
@@ -32,6 +32,9 @@ String? validInput(String val, String type , [ int? min, int? max]) {
       return "Password must contain letters, numbers and special characters";
     }
   }
+
+
+  if (type == "age") {}
 
   return null;
 
