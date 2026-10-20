@@ -19,11 +19,11 @@ Masar is a Flutter app that lets tourists browse, compare, and book car in a few
 - GitHub
 
 ## 📸 Screenshots
-<div style="display: flex; gap: 10px;">
-<img width="600" height="1333" alt="masar-github1" src="https://github.com/user-attachments/assets/8bb749db-4f92-4d82-aefb-2cc467f0137c" width="250" />
-<img width="600" height="1333" alt="masar-github2" src="https://github.com/user-attachments/assets/3117f277-4035-4303-acaa-9635c6f3b559" width="250"/>
-<img width="600" height="1333" alt="masar-github3" src="https://github.com/user-attachments/assets/5bb9959a-5e06-4e6d-8b15-1d66f17a016c" width="250"/>
-<img width="688" height="1532" alt="masar-github4" src="https://github.com/user-attachments/assets/5b931919-95c2-452b-a7ab-da105c8fcb23" width="250"/>
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+  <img src="https://github.com/user-attachments/assets/8bb749db-4f92-4d82-aefb-2cc467f0137c" width="250" />
+  <img src="https://github.com/user-attachments/assets/3117f277-4035-4303-acaa-9635c6f3b559" width="250" />
+  <img src="https://github.com/user-attachments/assets/5bb9959a-5e06-4e6d-8b15-1d66f17a016c" width="250" />
+  <img src="https://github.com/user-attachments/assets/5b931919-95c2-452b-a7ab-da105c8fcb23" width="250" />
 </div>
 
 ## What I Learned
