@@ -1,16 +1,37 @@
-# masar
+# Masar – Car Rental App for Tourists
 
-A new Flutter project.
+Masar is a Flutter app that lets tourists browse, compare, and book car in a few taps, removing the language friction they usually face.
 
-## Getting Started
+## Features
+- Browse available cars with details and pricing
+- Book a car through a simple multi-step flow
+- Responsive layout for different screen sizes
 
-This project is a starting point for a Flutter application.
+## Tech Stack
+- Flutter & Dart
+- State management: GetX
+- MVVM Pattern 
+- Firebase
+- User authentication
+- Shared Preference
+- Error handling
+- Cloudinary
+- GitHub
 
-A few resources to get you started if this is your first Flutter project:
+## 📸 Screenshots
+<div style="display: flex; gap: 10px;">
+<img width="600" height="1333" alt="masar-github1" src="https://github.com/user-attachments/assets/8bb749db-4f92-4d82-aefb-2cc467f0137c" />
+<img width="600" height="1333" alt="masar-github2" src="https://github.com/user-attachments/assets/3117f277-4035-4303-acaa-9635c6f3b559" />
+<img width="600" height="1333" alt="masar-github3" src="https://github.com/user-attachments/assets/5bb9959a-5e06-4e6d-8b15-1d66f17a016c" />
+<img width="688" height="1532" alt="masar-github4" src="https://github.com/user-attachments/assets/5b931919-95c2-452b-a7ab-da105c8fcb23" />
+</div>
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## What I Learned
+- Building a complete app from design to delivery
+- Managing state across multiple screens
+- Handling async data and error states
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+
+## Future Improvements
+- Integrate a real payment gateway
+- Connect to a real backend API
